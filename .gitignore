@@ -1,0 +1,16 @@
+# Umgebung und Zwischenstaende
+.venv/
+.build/
+__pycache__/
+.cache/
+out/
+
+# Eigene Projekte liegen in ../OliveMotion-Projekte und gehoeren nicht hierher
+/projects/
+/OliveMotion-Projekte/
+
+# Persoenliche Einstellungen
+.claude/settings.local.json
+.env
+.DS_Store
+Thumbs.db

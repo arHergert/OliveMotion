@@ -1,0 +1,7 @@
+skia-python==144.1
+moderngl==5.13.0
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9
+ziglang==0.17.1
+imageio-ffmpeg==0.6.0
