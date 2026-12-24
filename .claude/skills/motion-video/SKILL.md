@@ -7,6 +7,8 @@ description: Motion-Design-Videos in diesem Projekt planen, bauen, prüfen und n
 
 ## Ablauf
 
+**Immer zuerst** `LEHREN.md` neben dieser Datei lesen und die offenen Lehren anwenden, die zum Auftrag passen.
+
 **Neues Video**
 1. Brief lesen (`BRIEF.md` oder Nachricht). Nur nachfragen, was das Ergebnis stark ändert: Format, Länge, Stil, exakter Text, fehlende Assets. Alles Weitere entscheiden und nennen.
 2. `new <name>`, dann `BRIEF.md` füllen: je Szene Bild, Bewegung, Text, Assets, Übergang, Dauer in Beats.
@@ -27,6 +29,17 @@ description: Motion-Design-Videos in diesem Projekt planen, bauen, prüfen und n
 4. Ist der Entwurf abgenommen: `render <name>` in voller Qualität und Pfad nennen. Vorher nicht: Der volle Lauf dauert Minuten und wird durch jede Notiz hinfällig.
 5. Bricht das Schreiben mit `PermissionError` ab, ist die alte Datei in einem Player offen. Nichts schließen, sondern unter neuem Namen (`_v2`, `_v3`) ausgeben.
 
+## Rückblick nach jedem fertigen Film
+Pflicht nach jedem `render` ohne `--draft`, ohne dass jemand darum bittet. Das Programm misst jeden Lauf und meldet danach `RUECKBLICK OFFEN: Lauf n`, auch bei `list`. Ein Durchgang je Film, dann ist Schluss: keine Schleife ohne neuen Film, kein erneutes Rendern nur für den Rückblick.
+
+1. **Messen.** `rueckblick <name>` zeigt Tempo je Szene mit Vergleich zum vorigen Lauf, Zahl der Entwürfe, Fehlbilder, leere Flächen, Stillstand und Ton. Auffälliges mit `still` ansehen, Stillstand und leere Flächen können gewollt sein.
+2. **Auswerten.** Dazu die Notizen des Nutzers (Chat, „Änderungen“ in `BRIEF.md`) und eigene Fehlversuche nehmen. Drei Fragen: Was lief gut und soll bleiben? Was lief schlecht, und was war die Ursache, nicht nur das Symptom? Welche Notiz wäre vermeidbar gewesen? Rückmeldungen des Nutzers wiegen schwerer als das eigene Urteil. Eine Ursache erst eintragen, wenn eine Gegenprobe sie bestätigt (nur diese eine Sache ändern und neu messen). Vermutungen als solche kennzeichnen.
+3. **Frühere Lehren prüfen.** Welche aus `LEHREN.md` wurden angewendet, und haben sie geholfen? Status anpassen, Widerlegtes streichen, zweimal Bestätigtes als Regel in diese Datei übernehmen und dort eine schwächere oder doppelte Regel ersetzen.
+4. **Festhalten.** Im Projekt `RUECKBLICK.md` ergänzen, Überschrift genau `## Lauf n`, darunter Gut, Schlecht mit Ursache, Lehren, Vorschläge. Nur damit gilt der Rückblick als erledigt. Vorlieben und Projektwissen zusätzlich in `STAND.md`. Allgemeingültiges ohne Namen und Kundendaten in `LEHREN.md`. Gibt es nichts Neues, genau das hinschreiben, keine Lehre erfinden.
+5. **Berichten.** In zwei bis vier Sätzen: was gut lief, was beim nächsten Mal anders wird, welche Vorschläge eine Entscheidung brauchen.
+
+**Selbst ändern** darf der Rückblick nur Texte: `LEHREN.md`, diese Datei, `RUECKBLICK.md`, `STAND.md`. **Nur vorschlagen** und auf ein Ja warten: Änderungen an der Engine `motion/`, am abgenommenen Film und an seinen Szenen sowie Commit und Push. Engine-Änderungen danach mit Zeit vorher und nachher und einem Bildvergleich belegen, sonst zurücknehmen.
+
 ## Aufbau
 ```
 ../OliveMotion-Projekte/<name>/
@@ -36,6 +49,8 @@ description: Motion-Design-Videos in diesem Projekt planen, bauen, prüfen und n
   overlay.py   optional: draw(c, b) über allem, b ab Filmanfang
   audio.py     build(M)
   assets/      Bilder, SVG, Video, Ton, Schriften
+  verlauf.jsonl    Messwerte aller Läufe, schreibt das Programm
+  RUECKBLICK.md    Auswertung je fertigem Film
 ```
 `BPM = 60` macht 1 Beat = 1 Sekunde, wenn es keine Musik gibt. Wird eine Szene länger, rutschen alle folgenden nach, ohne neu gerechnet zu werden. Ausnahme: Mit Overlay werden verschobene Szenen neu gerechnet.
 

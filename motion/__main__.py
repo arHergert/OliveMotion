@@ -18,6 +18,7 @@ def main():
     p = s.add_parser('review', help='Film rechnen und Review-Seite mit Notizfeldern bauen'); p.add_argument('projekt'); p.add_argument('--draft', action='store_true')
     p = s.add_parser('still', help='Einzelbilder: 3@1.5 (Szene@Beat), 4.2s, 9'); p.add_argument('projekt'); p.add_argument('wo', nargs='+'); p.add_argument('--draft', action='store_true')
     p = s.add_parser('sheet', help='Kontaktbogen zum Pruefen'); p.add_argument('projekt'); p.add_argument('--scene'); p.add_argument('-n', type=int, default=12)
+    p = s.add_parser('rueckblick', help='letzten fertigen Film messen und pruefen'); p.add_argument('projekt')
     s.add_parser('doctor', help='Umgebung pruefen')
     o = a.parse_args()
     if o.cmd == 'doctor': from motion import doctor; return doctor.main()
@@ -30,9 +31,11 @@ def main():
     if o.cmd == 'list':
         print(f'{pr.name}: {pr.W}x{pr.H}, {pr.FPS} fps, {pr.BPM} bpm, {pr.beats:g} Beats = {pr.sec:.2f}s')
         for c in pr.scenes: print(f'  {c.i + 1} {c.name:<16} Beat {c.start:g}-{c.start + c.dur:g}  {c.a / pr.FPS:.2f}-{c.z / pr.FPS:.2f}s  ' + ' '.join(f'{k}:{"fertig" if os.path.exists(pr.file(c, k)) else "offen"}' for k in ('draft', 'final')))
+        from motion import rueckblick; rueckblick.hinweis(pr)
     elif o.cmd == 'render':
         if o.scene: only = [pr.scene(x) for x in o.scene.split(',')]; f = core.render(pr, q, only); [print(f[c.name]) for c in only]
         else: core.film(pr, q)
+    elif o.cmd == 'rueckblick': from motion import rueckblick; rueckblick.bericht(pr)
     elif o.cmd == 'review': from motion import review; review.build(pr, core.film(pr, q), q)
     elif o.cmd == 'still':
         r = core.stills(pr, [spot(pr, x) for x in o.wo], q, lambda c, n: pr.out('stills', f'{c.name}_{n:05d}.png')); print(*r, sep='\n')

@@ -30,6 +30,7 @@ Einen anderen Ort legst du mit der Umgebungsvariable `OLIVEMOTION_PROJEKTE` fest
 2. **Entwurf ansehen.** Claude baut die Review-Seite `out/review/index.html` im Projektordner. Jede Szene läuft dort als Schleife, daneben schreibst du Notizen. „Zeitpunkt einfügen“ übernimmt die aktuelle Sekunde.
 3. **„Notizen kopieren“** und im Chat einfügen. Claude ändert die betroffenen Szenen, nur diese werden neu gerechnet.
 4. **Passt alles?** Dann rendert Claude in voller Qualität nach `out/<name>.mp4`.
+5. **Rückblick.** Nach jedem fertigen Film misst OliveMotion Tempo, Bild und Ton. Claude wertet das zusammen mit deinen Notizen aus und hält Lehren fest, die beim nächsten Video gelten. Am Programm selbst ändert Claude dabei nichts ohne dein Ja.
 
 Beispiel für den Start: *„Neues Video ‚launch‘, 10 Sekunden, 1080×1920 für Instagram. Szene 1: Das Logo fällt von oben, prallt auf und …“*
 

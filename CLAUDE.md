@@ -8,6 +8,8 @@ Motion-Design als Code: Python und Skia für 2D, Grafikkarte für 3D, synthetisc
 
 **Bei einem bestehenden Projekt zuerst `../OliveMotion-Projekte/<name>/STAND.md` lesen**, falls vorhanden: Stand, Vorlieben, technische Hinweise. Nach jeder Abnahme oder wichtigen Entscheidung dort nachtragen, damit die Arbeit auf einem anderen Rechner weitergehen kann.
 
+**Nach jedem fertigen Film (`render` ohne `--draft`) unaufgefordert den Rückblick machen**, Ablauf im Skill `motion-video`. Meldet das Programm `RUECKBLICK OFFEN`, ihn nachholen, bevor am Projekt weitergearbeitet wird. Er verbessert den Skill über `LEHREN.md`.
+
 ## Befehle
 Windows: in Git Bash `./run.sh`, in PowerShell oder cmd `.\run.bat`, einmalig vorher `setup.bat`. macOS: `bash run.sh`, einmalig vorher `bash setup.sh`, Python liegt dort in `.venv/bin/python` statt `.venv\Scripts\python`. Auf dem Mac gibt es kein OpenGL 4.3: keine Shader-Szenen (`motion.gl`), 3D-Blockfeld nur langsam auf der CPU.
 
@@ -20,6 +22,7 @@ Windows: in Git Bash `./run.sh`, in PowerShell oder cmd `.\run.bat`, einmalig vo
 | `review <p> --draft` | Entwurf und Review-Seite `out/review/index.html` |
 | `render <p>` | fertiger Film in `out/<p>.mp4` |
 | `render <p> --draft --scene 3` | nur eine Szene |
+| `rueckblick <p>` | letzten fertigen Film messen und prüfen |
 | `doctor` | Umgebung prüfen |
 
 ## Regeln

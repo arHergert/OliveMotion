@@ -52,7 +52,7 @@ class Project:
         for m in mods:
             for root in (s.path, ROOT):
                 f = os.path.join(root, *m.split('.')) + '.py'
-                if os.path.isfile(f) and os.path.basename(f) not in ('project.py', '__main__.py', 'review.py') + (('synth.py',) if inside else ()): s.deps(f, seen)
+                if os.path.isfile(f) and os.path.basename(f) not in ('project.py', '__main__.py', 'review.py', 'rueckblick.py') + (('synth.py',) if inside else ()): s.deps(f, seen)
         return seen
     def key(s, c, q):
         d = s.deps(os.path.join(s.path, 'scenes', c.name + '.py')); c.gpu = os.path.join(HERE, 'gl.py') in d
@@ -146,7 +146,7 @@ def render(pr, q='final', only=None):
     """Rechnet nur, was sich geaendert hat. Liefert je Szene die fertige Datei."""
     t0 = time.time(); todo, files, bad = [], {}, {}
     for c in pr.scenes:
-        f = files[c.name] = pr.file(c, q)
+        f = files[c.name] = pr.file(c, q); c.cpu = None
         if only and c not in only: continue
         if os.path.exists(f): os.utime(f); print(f'  {c.i + 1} {c.name:<16} unveraendert')
         else: todo.append((c, f))
@@ -177,9 +177,10 @@ def audio(pr):
         M = Mix(pr.sec, pr.BPM, st); importlib.import_module(pr.audio).build(M); M.master(f + '.tmp'); os.replace(f + '.tmp', f)
     return f
 def film(pr, q='final'):
+    from . import rueckblick
     t = time.time(); files = render(pr, q); w = audio(pr); out = pr.out(pr.name + ('' if q == 'final' else '-entwurf') + '.mp4')
     concat([files[c.name] for c in pr.scenes], out, ['-i', w] if w else [], ['-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '256k', '-t', f'{pr.sec:.6f}'] if w else [])
-    print(f'{out}  ({pr.sec:.1f}s Film, {time.time() - t:.1f}s gebraucht)'); return out
+    print(f'{out}  ({pr.sec:.1f}s Film, {time.time() - t:.1f}s gebraucht)'); rueckblick.nach_film(pr, q, out, [files[c.name] for c in pr.scenes], w, time.time() - t); return out
 def stills(pr, spots, q='final', dest=None):
     """spots: [(Szene, Bildnummer)] -> Bilddateien"""
     P = Pools(); r = []
